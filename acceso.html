@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es-mex">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VEXEL — Cuenta Privada</title>
+    <link rel="icon" href="VEXEL.jpg" type="image/jpeg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+    <!-- ENCABEZADO -->
+    <header class="encabezado">
+        <div class="contenedor nav-superior">
+            <a href="index.html" class="logo-esquina">
+                <img src="VEXEL.jpg" alt="VEXEL" class="logo-img">
+                <span class="separador-logo"></span>
+                <span class="logo-texto">VEXEL</span>
+            </a>
+
+            <a href="index.html" class="btn-fino">&larr; Volver a la tienda</a>
+        </div>
+    </header>
+
+    <!-- CONTENEDOR CENTRAL -->
+    <main class="pagina-acceso">
+        <div class="tarjeta-acceso">
+            <div class="tabs-acceso">
+                <button type="button" id="btn-tab-login" class="tab-activa" onclick="mostrarFormulario('login')">Iniciar sesión</button>
+                <button type="button" id="btn-tab-registro" onclick="mostrarFormulario('registro')">Registrarse</button>
+            </div>
+
+            <!-- FORMULARIO INICIAR SESIÓN -->
+            <div id="seccion-login">
+                <span class="eyebrow">MIEMBROS VEXEL</span>
+                <h2 class="titulo-acceso">Bienvenido</h2>
+                <p class="texto-suave">Ingresa tus credenciales para recuperar tu lista y gestionar tus pedidos.</p>
+
+                <form class="form-acceso" onsubmit="iniciarSesion(event)">
+                    <div class="campo-grupo">
+                        <label for="login-email">Correo electrónico</label>
+                        <input type="email" id="login-email" placeholder="correo@ejemplo.com" required>
+                    </div>
+
+                    <div class="campo-grupo">
+                        <label for="login-pass">Contraseña</label>
+                        <input type="password" id="login-pass" placeholder="••••••••" required>
+                    </div>
+
+                    <button type="submit" class="btn-negro-solido">Iniciar sesión</button>
+                </form>
+            </div>
+
+            <!-- FORMULARIO REGISTRARSE -->
+            <div id="seccion-registro" style="display: none;">
+                <span class="eyebrow">MEMBRESÍA PRIVADA</span>
+                <h2 class="titulo-acceso">Crear cuenta</h2>
+                <p class="texto-suave">Regístrate para guardar tus artículos seleccionados y rastrear tus envíos.</p>
+
+                <form class="form-acceso" onsubmit="registrarCuenta(event)">
+                    <div class="campo-grupo">
+                        <label for="reg-nombre">Nombre completo</label>
+                        <input type="text" id="reg-nombre" placeholder="Ej. Carlos Mendoza" required>
+                    </div>
+
+                    <div class="campo-grupo">
+                        <label for="reg-email">Correo electrónico</label>
+                        <input type="email" id="reg-email" placeholder="correo@ejemplo.com" required>
+                    </div>
+
+                    <div class="campo-grupo">
+                        <label for="reg-pass">Contraseña</label>
+                        <input type="password" id="reg-pass" placeholder="Mínimo 6 caracteres" minlength="6" required>
+                    </div>
+
+                    <button type="submit" class="btn-negro-solido">Crear cuenta</button>
+                </form>
+            </div>
+
+            <div id="mensaje-estado" class="mensaje-estado"></div>
+        </div>
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="pie-pagina" style="padding-top: 0;">
+        <div class="derechos">
+            <p>&copy; 2026 VEXEL. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        function mostrarFormulario(tipo) {
+            const esLogin = (tipo === 'login');
+            document.getElementById('seccion-login').style.display = esLogin ? 'block' : 'none';
+            document.getElementById('seccion-registro').style.display = esLogin ? 'none' : 'block';
+            document.getElementById('btn-tab-login').classList.toggle('tab-activa', esLogin);
+            document.getElementById('btn-tab-registro').classList.toggle('tab-activa', !esLogin);
+            document.getElementById('mensaje-estado').style.display = 'none';
+        }
+
+        function mostrarMensaje(texto, esError) {
+            const caja = document.getElementById('mensaje-estado');
+            caja.textContent = texto;
+            caja.className = esError ? 'mensaje-estado error' : 'mensaje-estado';
+            caja.style.display = 'block';
+        }
+
+        function obtenerUsuarios() {
+            return JSON.parse(localStorage.getItem('vexel_usuarios') || '[]');
+        }
+
+        function guardarUsuarios(usuarios) {
+            localStorage.setItem('vexel_usuarios', JSON.stringify(usuarios));
+        }
+
+        function combinarListas(listaGuardada, listaInvitado) {
+            const resultado = [...listaGuardada];
+            listaInvitado.forEach(function(itemInv) {
+                const existente = resultado.find(function(i) { return i.nombre === itemInv.nombre; });
+                if (existente) {
+                    existente.cantidad += itemInv.cantidad;
+                } else {
+                    resultado.push(itemInv);
+                }
+            });
+            return resultado;
+        }
+
+        function registrarCuenta(event) {
+            event.preventDefault();
+            const nombre = document.getElementById('reg-nombre').value.trim();
+            const email = document.getElementById('reg-email').value.trim().toLowerCase();
+            const password = document.getElementById('reg-pass').value;
+
+            const usuarios = obtenerUsuarios();
+            if (usuarios.some(function(u) { return u.email === email; })) {
+                mostrarMensaje('Este correo ya está registrado. Inicia sesión en la otra pestaña.', true);
+                return;
+            }
+
+            // Si el usuario ya había agregado productos antes de registrarse, los guardamos en su cuenta
+            const listaInvitado = JSON.parse(localStorage.getItem('vexel_lista_invitado') || '[]');
+
+            usuarios.push({
+                nombre: nombre,
+                email: email,
+                password: password,
+                lista: listaInvitado
+            });
+
+            guardarUsuarios(usuarios);
+            localStorage.removeItem('vexel_lista_invitado');
+            localStorage.setItem('vexel_usuario_activo', JSON.stringify({ nombre: nombre, email: email }));
+
+            mostrarMensaje('Cuenta creada. Bienvenido a VEXEL, ' + nombre + '. Redirigiendo...', false);
+            setTimeout(function() {
+                window.location.href = 'index.html';
+            }, 1100);
+        }
+
+        function iniciarSesion(event) {
+            event.preventDefault();
+            const email = document.getElementById('login-email').value.trim().toLowerCase();
+            const password = document.getElementById('login-pass').value;
+
+            const usuarios = obtenerUsuarios();
+            const indice = usuarios.findIndex(function(u) {
+                return u.email === email && u.password === password;
+            });
+
+            if (indice === -1) {
+                mostrarMensaje('Correo o contraseña incorrectos. Si aún no tienes cuenta, regístrate.', true);
+                return;
+            }
+
+            // Si había productos agregados como invitado, se fusionan con los guardados en su cuenta
+            const listaInvitado = JSON.parse(localStorage.getItem('vexel_lista_invitado') || '[]');
+            if (listaInvitado.length > 0) {
+                usuarios[indice].lista = combinarListas(usuarios[indice].lista || [], listaInvitado);
+                guardarUsuarios(usuarios);
+                localStorage.removeItem('vexel_lista_invitado');
+            }
+
+            localStorage.setItem('vexel_usuario_activo', JSON.stringify({
+                nombre: usuarios[indice].nombre,
+                email: usuarios[indice].email
+            }));
+
+            mostrarMensaje('Bienvenido de nuevo, ' + usuarios[indice].nombre + '. Cargando tu lista...', false);
+            setTimeout(function() {
+                window.location.href = 'index.html';
+            }, 1100);
+        }
+
+        if (window.location.hash === '#registro') {
+            mostrarFormulario('registro');
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="es-mex">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VEXEL — Hardware Gamer de Lujo</title>
+    <link rel="icon" href="VEXEL.jpg" type="image/jpeg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+    <!-- ENCABEZADO RESPONSIVO -->
+    <header class="encabezado">
+        <div class="contenedor nav-superior">
+            <a href="#" class="logo-esquina">
+                <img src="VEXEL.jpg" alt="VEXEL" class="logo-img">
+                <span class="separador-logo"></span>
+                <span class="logo-texto">VEXEL</span>
+            </a>
+
+            <nav class="menu-principal" aria-label="Navegación principal">
+                <a href="#coleccion">Colección</a>
+                <a href="#lista-pagar">Lista y Pagar</a>
+                <a href="#seguimiento">Seguimiento</a>
+                <a href="#ubicacion">Ubicación</a>
+            </nav>
+
+            <!-- ESTE CONTENEDOR CAMBIA AUTOMÁTICAMENTE AL INICIAR SESIÓN -->
+            <div id="zona-usuario" class="acciones-usuario">
+                <a href="acceso.html" class="btn-texto">Iniciar sesión</a>
+                <a href="acceso.html#registro" class="btn-fino">Registrarse</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- PORTADA COMPACTA -->
+    <section class="hero">
+        <div class="contenedor hero-contenido">
+            <span class="eyebrow">EDICIÓN NUMERADA · GAMING DE PRECISIÓN</span>
+            <h1>El arte del rendimiento competitivo</h1>
+            <p class="hero-subtitulo">Periféricos de ingeniería limpia con acabados en negro obsidiana y oro para jugadores exigentes.</p>
+            <div class="hero-botones">
+                <a href="#coleccion" class="btn-dorado-outline">Ver colección</a>
+                <a href="#lista-pagar" class="btn-blanco-link">Ir a lista y pago &rarr;</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main>
+        <!-- 1. COLECCIÓN CON DESCRIPCIÓN Y TUS 4 IMÁGENES -->
+        <section id="coleccion" class="seccion">
+            <div class="contenedor">
+                <div class="cabecera-seccion">
+                    <span class="eyebrow">01 / CATÁLOGO</span>
+                    <h2>Colección VEXEL</h2>
+                </div>
+
+                <div class="grid-productos">
+                    
+                    <!-- Producto 1: teclado.jpg -->
+                    <article class="tarjeta-producto">
+                        <div class="vitrina-img">
+                            <span class="etiqueta-pieza">N.° 01 · TECLADO</span>
+                            <img src="teclado.jpg" alt="Teclado Mecánico VEXEL">
+                        </div>
+                        <div class="info-producto">
+                            <div>
+                                <h3>Teclado VEXEL Sovereign 75%</h3>
+                                <p class="descripcion"><strong>Descripción:</strong> Chasis de aluminio anodizado negro mate, switches lineales silenciosos calibrados y detalles en oro cepillado.</p>
+                            </div>
+                            <div class="pie-producto">
+                                <span class="precio">$4,850.00 MXN</span>
+                                <button type="button" class="btn-agregar" onclick="agregarAlCarrito('Teclado VEXEL Sovereign 75%', 4850)">+ Agregar a lista</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Producto 2: mause.jpg -->
+                    <article class="tarjeta-producto">
+                        <div class="vitrina-img">
+                            <span class="etiqueta-pieza">N.° 02 · MOUSE</span>
+                            <img src="mause.jpg" alt="Mouse Gamer VEXEL">
+                        </div>
+                        <div class="info-producto">
+                            <div>
+                                <h3>Mouse VEXEL Phantom Pro</h3>
+                                <p class="descripcion"><strong>Descripción:</strong> Estructura ultraligera de 49g, sensor óptico de 30,000 DPI sin latencia y acabados metálicos en tono dorado.</p>
+                            </div>
+                            <div class="pie-producto">
+                                <span class="precio">$3,200.00 MXN</span>
+                                <button type="button" class="btn-agregar" onclick="agregarAlCarrito('Mouse VEXEL Phantom Pro', 3200)">+ Agregar a lista</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Producto 3: audifonos.jpg -->
+                    <article class="tarjeta-producto">
+                        <div class="vitrina-img">
+                            <span class="etiqueta-pieza">N.° 03 · AUDIO</span>
+                            <img src="audifonos.jpg" alt="Audífonos Gamer VEXEL">
+                        </div>
+                        <div class="info-producto">
+                            <div>
+                                <h3>Audífonos VEXEL Aurum Studio</h3>
+                                <p class="descripcion"><strong>Descripción:</strong> Sonido espacial de alta fidelidad, almohadillas de piel sintética suave y micrófono desmontable con cancelación de ruido.</p>
+                            </div>
+                            <div class="pie-producto">
+                                <span class="precio">$5,600.00 MXN</span>
+                                <button type="button" class="btn-agregar" onclick="agregarAlCarrito('Audífonos VEXEL Aurum Studio', 5600)">+ Agregar a lista</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Producto 4: kit.jpg -->
+                    <article class="tarjeta-producto">
+                        <div class="vitrina-img">
+                            <span class="etiqueta-pieza">N.° 04 · EDICIÓN COMPLETA</span>
+                            <img src="kit.jpg" alt="Kit Completo VEXEL">
+                        </div>
+                        <div class="info-producto">
+                            <div>
+                                <h3>Kit Completo VEXEL Noir Edition</h3>
+                                <p class="descripcion"><strong>Descripción:</strong> Set integral de escritorio con teclado mecánico, mouse inalámbrico y audífonos sincronizados en acabado negro y oro.</p>
+                            </div>
+                            <div class="pie-producto">
+                                <span class="precio">$11,900.00 MXN</span>
+                                <button type="button" class="btn-agregar" onclick="agregarAlCarrito('Kit Completo VEXEL Noir Edition', 11900)">+ Agregar a lista</button>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. LISTA DE PAGAR Y MÉTODOS DE PAGO -->
+        <section id="lista-pagar" class="seccion seccion-seda">
+            <div class="contenedor">
+                <div class="cabecera-seccion">
+                    <span class="eyebrow">02 / COMPRA</span>
+                    <h2>Lista de Pagar</h2>
+                </div>
+
+                <div class="grid-compra">
+                    
+                    <!-- PANEL IZQUIERDO: LISTA + TOTAL -->
+                    <div class="panel-blanco">
+                        <h3 class="subtitulo-panel" id="titulo-lista">Lista</h3>
+                        <ul id="lista-articulos" class="lista-articulos"></ul>
+
+                        <div class="fila-total">
+                            <span>Total</span>
+                            <span id="monto-total" class="monto-total">$0.00 MXN</span>
+                        </div>
+                    </div>
+
+                    <!-- PANEL DERECHO: PAGAR (TARJETA, PAYPAL, EFECTIVO) -->
+                    <div class="panel-blanco">
+                        <h3 class="subtitulo-panel">Pagar</h3>
+                        <form class="formulario-pago" onsubmit="procesarPago(event)">
+                            
+                            <!-- Opción 1: Tarjeta -->
+                            <label class="opcion-pago">
+                                <input type="radio" name="metodo_pago" id="radio-tarjeta" value="Tarjeta" checked onchange="cambiarMetodoPago()">
+                                <div>
+                                    <strong>Tarjeta de crédito / débito</strong>
+                                    <p class="texto-suave">Visa, Mastercard y American Express.</p>
+                                </div>
+                            </label>
+
+                            <div id="panel-tarjeta" class="detalle-metodo">
+                                <input type="text" id="num-tarjeta" placeholder="Número de tarjeta (16 dígitos)" maxlength="19">
+                                <div class="fila-doble">
+                                    <input type="text" id="exp-tarjeta" placeholder="MM/AA" maxlength="5">
+                                    <input type="text" id="cvv-tarjeta" placeholder="CVV" maxlength="4">
+                                </div>
+                            </div>
+
+                            <!-- Opción 2: PayPal -->
+                            <label class="opcion-pago">
+                                <input type="radio" name="metodo_pago" id="radio-paypal" value="PayPal" onchange="cambiarMetodoPago()">
+                                <div>
+                                    <strong>PayPal</strong>
+                                    <p class="texto-suave">Pago rápido y seguro con tu cuenta PayPal.</p>
+                                </div>
+                            </label>
+
+                            <div id="panel-paypal" class="detalle-metodo" style="display: none;">
+                                <input type="email" id="correo-paypal" placeholder="Correo electrónico de tu cuenta PayPal">
+                                <p class="texto-suave">Autorizarás el pago directamente con tu cuenta PayPal sin ingresar datos bancarios.</p>
+                            </div>
+
+                            <!-- Opción 3: Efectivo -->
+                            <label class="opcion-pago">
+                                <input type="radio" name="metodo_pago" id="radio-efectivo" value="Efectivo (en tiendas)" onchange="cambiarMetodoPago()">
+                                <div>
+                                    <strong>Efectivo (en tiendas)</strong>
+                                    <p class="texto-suave">Genera tu referencia para pagar en tiendas autorizadas.</p>
+                                </div>
+                            </label>
+
+                            <div id="panel-efectivo" class="detalle-metodo" style="display: none;">
+                                <select id="tienda-efectivo" class="select-tienda">
+                                    <option value="OXXO">OXXO</option>
+                                    <option value="7-Eleven">7-Eleven</option>
+                                    <option value="Walmart / Bodega Aurrera">Walmart / Bodega Aurrera</option>
+                                    <option value="Farmacias del Ahorro">Farmacias del Ahorro</option>
+                                </select>
+                                <p class="texto-suave">Se generará un código de referencia único para pagar en caja en efectivo.</p>
+                            </div>
+
+                            <button type="submit" class="btn-pagar">PAGAR</button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SEGUIMIENTO DE PAQUETE -->
+        <section id="seguimiento" class="seccion">
+            <div class="contenedor">
+                <div class="panel-obsidiana">
+                    <div class="seguimiento-top">
+                        <div>
+                            <span class="eyebrow">03 / RASTREO DE ENVÍO</span>
+                            <h2>Seguimiento de Paquete</h2>
+                            <p id="mensaje-rastreo" class="texto-gris">Ingresa tu número de guía para conocer la ubicación actual de tu pedido.</p>
+                        </div>
+
+                        <form class="buscador-guia" onsubmit="rastrearPaquete(event)">
+                            <input type="text" id="input-guia" placeholder="Ej. VEXEL-8420" required>
+                            <button type="submit" class="btn-dorado">Rastrear</button>
+                        </form>
+                    </div>
+
+                    <div class="linea-progreso">
+                        <div class="etapa completada">
+                            <span class="punto"></span>
+                            <p>1. Pedido confirmado</p>
+                        </div>
+                        <div class="etapa completada">
+                            <span class="punto"></span>
+                            <p>2. En preparación</p>
+                        </div>
+                        <div class="etapa actual">
+                            <span class="punto"></span>
+                            <p>3. En camino</p>
+                        </div>
+                        <div class="etapa">
+                            <span class="punto"></span>
+                            <p>4. Entregado</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 4. UBICACIÓN -->
+    <footer id="ubicacion" class="pie-pagina">
+        <div class="contenedor grid-footer">
+            <div>
+                <p class="marca-footer">VEXEL</p>
+                <p class="texto-footer">Hardware gamer de edición limitada. Elegancia y precisión en cada detalle.</p>
+            </div>
+
+            <div>
+                <h4>Ubicación</h4>
+                <p class="texto-footer">Av. Presidente Masaryk 410, Col. Polanco<br>Ciudad de México, CDMX, México.</p>
+                <p class="horario-footer">Lunes a Sábado: 11:00 AM – 8:00 PM</p>
+            </div>
+
+            <div>
+                <h4>Contacto y Envíos</h4>
+                <p class="texto-footer">contacto@vexel.com.mx</p>
+                <p class="texto-footer">Envíos asegurados a toda la República Mexicana</p>
+            </div>
+        </div>
+        <div class="derechos">
+            <p>&copy; 2026 VEXEL. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- MODAL DE NOTIFICACIONES -->
+    <div id="modal-aviso" class="modal-fondo" onclick="cerrarSiClicAfuera(event, 'modal-aviso')">
+        <div class="modal-caja">
+            <button type="button" class="btn-cerrar" onclick="cerrarModal('modal-aviso')">&times;</button>
+            <span class="eyebrow" id="aviso-subtitulo">CONFIRMACIÓN</span>
+            <h2 id="aviso-titulo">Listo</h2>
+            <p id="aviso-mensaje" class="texto-aviso"></p>
+            <button type="button" class="btn-negro-solido" onclick="cerrarModal('modal-aviso')">Aceptar</button>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT DE CUENTA PERSISTENTE Y CARRITO -->
+    <script>
+        let listaCompra = [];
+
+        function obtenerUsuarioActivo() {
+            return JSON.parse(localStorage.getItem('vexel_usuario_activo') || 'null');
+        }
+
+        function actualizarEncabezadoUsuario() {
+            const zona = document.getElementById('zona-usuario');
+            const tituloLista = document.getElementById('titulo-lista');
+            const usuario = obtenerUsuarioActivo();
+
+            if (usuario) {
+                zona.innerHTML =
+                    '<div class="perfil-activo">' +
+                        '<span class="nombre-usuario-nav"><span class="punto-dorado"></span>' + usuario.nombre + '</span>' +
+                        '<span class="separador-logo"></span>' +
+                        '<button type="button" class="btn-texto" onclick="cerrarSesion()">Cerrar sesión</button>' +
+                    '</div>';
+                tituloLista.textContent = 'Lista de ' + usuario.nombre;
+            } else {
+                zona.innerHTML =
+                    '<a href="acceso.html" class="btn-texto">Iniciar sesión</a>' +
+                    '<a href="acceso.html#registro" class="btn-fino">Registrarse</a>';
+                tituloLista.textContent = 'Lista';
+            }
+        }
+
+        function cargarListaGuardada() {
+            const usuario = obtenerUsuarioActivo();
+            if (usuario) {
+                const usuarios = JSON.parse(localStorage.getItem('vexel_usuarios') || '[]');
+                const cuenta = usuarios.find(function(u) { return u.email === usuario.email; });
+                listaCompra = (cuenta && Array.isArray(cuenta.lista)) ? cuenta.lista : [];
+            } else {
+                listaCompra = JSON.parse(localStorage.getItem('vexel_lista_invitado') || '[]');
+            }
+            renderizarLista();
+        }
+
+        function guardarListaActual() {
+            const usuario = obtenerUsuarioActivo();
+            if (usuario) {
+                const usuarios = JSON.parse(localStorage.getItem('vexel_usuarios') || '[]');
+                const indice = usuarios.findIndex(function(u) { return u.email === usuario.email; });
+                if (indice !== -1) {
+                    usuarios[indice].lista = listaCompra;
+                    localStorage.setItem('vexel_usuarios', JSON.stringify(usuarios));
+                }
+            } else {
+                localStorage.setItem('vexel_lista_invitado', JSON.stringify(listaCompra));
+            }
+        }
+
+        function cerrarSesion() {
+            localStorage.removeItem('vexel_usuario_activo');
+            actualizarEncabezadoUsuario();
+            cargarListaGuardada();
+            mostrarAviso('SESIÓN CERRADA', 'Hasta pronto', 'Tu lista ha quedado guardada en tu cuenta para tu próxima visita.');
+        }
+
+        function formatearMoneda(valor) {
+            return '$' + valor.toLocaleString('es-MX', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }) + ' MXN';
+        }
+
+        function renderizarLista() {
+            const contenedor = document.getElementById('lista-articulos');
+            const totalElemento = document.getElementById('monto-total');
+            contenedor.innerHTML = '';
+
+            let total = 0;
+
+            if (listaCompra.length === 0) {
+                contenedor.innerHTML = '<li class="texto-suave">Tu lista está vacía. Agrega productos desde la colección.</li>';
+            } else {
+                listaCompra.forEach(function(item, index) {
+                    const subtotal = item.precio * item.cantidad;
+                    total += subtotal;
+
+                    const li = document.createElement('li');
+                    li.innerHTML =
+                        '<div>' +
+                            '<strong class="nombre-item">' + item.nombre + '</strong>' +
+                            '<p class="texto-suave">Cantidad: ' + item.cantidad + ' · ' + formatearMoneda(item.precio) + '</p>' +
+                        '</div>' +
+                        '<div class="acciones-item">' +
+                            '<span class="precio-item">' + formatearMoneda(subtotal) + '</span>' +
+                            '<button type="button" class="btn-quitar" onclick="eliminarDelCarrito(' + index + ')" title="Quitar">&times;</button>' +
+                        '</div>';
+                    contenedor.appendChild(li);
+                });
+            }
+
+            totalElemento.textContent = formatearMoneda(total);
+        }
+
+        function agregarAlCarrito(nombre, precio) {
+            const existente = listaCompra.find(function(item) {
+                return item.nombre === nombre;
+            });
+
+            if (existente) {
+                existente.cantidad += 1;
+            } else {
+                listaCompra.push({ nombre: nombre, precio: precio, cantidad: 1 });
+            }
+
+            guardarListaActual();
+            renderizarLista();
+            mostrarAviso('LISTA ACTUALIZADA', 'Producto añadido', '"' + nombre + '" se agregó y guardó en tu lista.');
+        }
+
+        function eliminarDelCarrito(index) {
+            listaCompra.splice(index, 1);
+            guardarListaActual();
+            renderizarLista();
+        }
+
+        function cambiarMetodoPago() {
+            const metodo = document.querySelector('input[name="metodo_pago"]:checked').value;
+            document.getElementById('panel-tarjeta').style.display = (metodo === 'Tarjeta') ? 'flex' : 'none';
+            document.getElementById('panel-paypal').style.display = (metodo === 'PayPal') ? 'flex' : 'none';
+            document.getElementById('panel-efectivo').style.display = (metodo === 'Efectivo (en tiendas)') ? 'flex' : 'none';
+        }
+
+        function abrirModal(id) {
+            document.getElementById(id).classList.add('activo');
+        }
+
+        function cerrarModal(id) {
+            document.getElementById(id).classList.remove('activo');
+        }
+
+        function cerrarSiClicAfuera(event, id) {
+            if (event.target.id === id) {
+                cerrarModal(id);
+            }
+        }
+
+        function mostrarAviso(subtitulo, titulo, mensaje) {
+            document.getElementById('aviso-subtitulo').textContent = subtitulo;
+            document.getElementById('aviso-titulo').textContent = titulo;
+            document.getElementById('aviso-mensaje').innerHTML = mensaje;
+            abrirModal('modal-aviso');
+        }
+
+        function procesarPago(event) {
+            event.preventDefault();
+            if (listaCompra.length === 0) {
+                mostrarAviso('AVISO', 'Lista vacía', 'Agrega al menos un producto antes de pagar.');
+                return;
+            }
+
+            const metodo = document.querySelector('input[name="metodo_pago"]:checked').value;
+            const totalTexto = document.getElementById('monto-total').textContent;
+            let detalleExtra = '';
+
+            if (metodo === 'Efectivo (en tiendas)') {
+                const tienda = document.getElementById('tienda-efectivo').value;
+                const referencia = Math.floor(100000000000 + Math.random() * 900000000000);
+                detalleExtra = '<br><br><strong>Tienda seleccionada:</strong> ' + tienda +
+                    '<br><strong>Referencia para pagar en efectivo:</strong><br><span style="color:#B89656; font-size:1.1rem; letter-spacing:1px;">' + referencia + '</span>';
+            } else if (metodo === 'PayPal') {
+                const correoPaypal = document.getElementById('correo-paypal').value.trim();
+                detalleExtra = correoPaypal
+                    ? '<br><br>Pago autorizado con la cuenta PayPal: <strong>' + correoPaypal + '</strong>.'
+                    : '<br><br>Pago autorizado mediante PayPal.';
+            } else {
+                detalleExtra = '<br><br>Pago con tarjeta aprobado. Recibirás tu guía de seguimiento por correo.';
+            }
+
+            mostrarAviso(
+                'PAGO CONFIRMADO',
+                'Pedido realizado',
+                'Método de pago: <strong>' + metodo + '</strong><br>Total pagado: <strong>' + totalTexto + '</strong>' + detalleExtra
+            );
+        }
+
+        function rastrearPaquete(event) {
+            event.preventDefault();
+            const guia = document.getElementById('input-guia').value.trim().toUpperCase();
+            document.getElementById('mensaje-rastreo').innerHTML =
+                'Guía <strong style="color:#B89656;">' + guia + '</strong>: Tu paquete está en camino hacia tu domicilio.';
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                cerrarModal('modal-aviso');
+            }
+        });
+
+        // Sincroniza automáticamente si inicias sesión desde otra pestaña
+        window.addEventListener('storage', function() {
+            actualizarEncabezadoUsuario();
+            cargarListaGuardada();
+        });
+
+        actualizarEncabezadoUsuario();
+        cargarListaGuardada();
+        cambiarMetodoPago();
+    </script>
+
+</body>
+</html>
